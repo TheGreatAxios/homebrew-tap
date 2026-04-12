@@ -1,0 +1,91 @@
+name: Update Formula on Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version to update to (e.g., v0.1.0)'
+        required: true
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download release binaries
+        run: |
+          VERSION="${{ github.event.inputs.version }}"
+          mkdir -p downloads
+          
+          # Download all platform binaries
+          curl -L "https://github.com/thegreataxios/prawl/releases/download/${VERSION}/prawl-macos-arm64" -o downloads/prawl-macos-arm64 || true
+          curl -L "https://github.com/thegreataxios/prawl/releases/download/${VERSION}/prawl-macos-x64" -o downloads/prawl-macos-x64 || true
+          curl -L "https://github.com/thegreataxios/prawl/releases/download/${VERSION}/prawl-linux-arm64" -o downloads/prawl-linux-arm64 || true
+          curl -L "https://github.com/thegreataxios/prawl/releases/download/${VERSION}/prawl-linux-x64" -o downloads/prawl-linux-x64 || true
+
+      - name: Compute SHA256 hashes
+        id: hashes
+        run: |
+          cd downloads
+          echo "macos_arm64=$(sha256sum prawl-macos-arm64 2>/dev/null | cut -d' ' -f1 || echo ':no_check')" >> $GITHUB_OUTPUT
+          echo "macos_x64=$(sha256sum prawl-macos-x64 2>/dev/null | cut -d' ' -f1 || echo ':no_check')" >> $GITHUB_OUTPUT
+          echo "linux_arm64=$(sha256sum prawl-linux-arm64 2>/dev/null | cut -d' ' -f1 || echo ':no_check')" >> $GITHUB_OUTPUT
+          echo "linux_x64=$(sha256sum prawl-linux-x64 2>/dev/null | cut -d' ' -f1 || echo ':no_check')" >> $GITHUB_OUTPUT
+
+      - name: Update formula
+        run: |
+          VERSION="${{ github.event.inputs.version }}"
+          VERSION_NUM="${VERSION#v}"
+          
+          cat > Formula/prawl.rb << 'EOF'
+          class Prawl < Formula
+            desc "Browser automation CLI for AI agents"
+            homepage "https://github.com/thegreataxios/prawl"
+            version "VERSION_PLACEHOLDER"
+            license "MIT"
+
+            on_macos do
+              if Hardware::CPU.arm?
+                url "https://github.com/thegreataxios/prawl/releases/download/VERSION_PLACEHOLDER/prawl-macos-arm64"
+                sha256 "MACOS_ARM64_SHA"
+              else
+                url "https://github.com/thegreataxios/prawl/releases/download/VERSION_PLACEHOLDER/prawl-macos-x64"
+                sha256 "MACOS_X64_SHA"
+              end
+            end
+
+            on_linux do
+              if Hardware::CPU.arm?
+                url "https://github.com/thegreataxios/prawl/releases/download/VERSION_PLACEHOLDER/prawl-linux-arm64"
+                sha256 "LINUX_ARM64_SHA"
+              else
+                url "https://github.com/thegreataxios/prawl/releases/download/VERSION_PLACEHOLDER/prawl-linux-x64"
+                sha256 "LINUX_X64_SHA"
+              end
+            end
+
+            def install
+              bin.install "prawl"
+            end
+
+            test do
+              system "#{bin}/prawl", "--help"
+            end
+          end
+          EOF
+          
+          # Replace placeholders
+          sed -i "s/VERSION_PLACEHOLDER/${VERSION_NUM}/g" Formula/prawl.rb
+          sed -i "s/MACOS_ARM64_SHA/${{ steps.hashes.outputs.macos_arm64 }}/g" Formula/prawl.rb
+          sed -i "s/MACOS_X64_SHA/${{ steps.hashes.outputs.macos_x64 }}/g" Formula/prawl.rb
+          sed -i "s/LINUX_ARM64_SHA/${{ steps.hashes.outputs.linux_arm64 }}/g" Formula/prawl.rb
+          sed -i "s/LINUX_X64_SHA/${{ steps.hashes.outputs.linux_x64 }}/g" Formula/prawl.rb
+
+      - name: Commit and push
+        run: |
+          git config user.name "GitHub Actions"
+          git config user.email "actions@github.com"
+          git add Formula/prawl.rb
+          git commit -m "Update prawl to ${{ github.event.inputs.version }}"
+          git push
