@@ -1,25 +1,25 @@
 class Twenty < Formula
   desc "CLI publisher and local workerd dev runner for twenty"
   homepage "https://twenty.sh"
-  version "0.4.1"
+  version "0.5.0"
   license any_of: ["MIT", "Apache-2.0"]
 
   on_macos do
     on_arm do
-      url "https://github.com/TheGreatAxios/twenty/releases/download/v0.4.1/twenty-v0.4.1-aarch64-apple-darwin.tar.gz"
-      sha256 "679e76cef1d0fed853fe53a8bbbcfa50a131041386359e9d4f224fe1cb226576"
+      url "https://github.com/TheGreatAxios/twenty/releases/download/v0.5.0/twenty-v0.5.0-aarch64-apple-darwin.tar.gz"
+      sha256 "6d5b3f708c880a838bb339ca443020fe9d3baed1fb0c8a4187392d3b7c7b4ae4"
     end
 
     on_intel do
-      url "https://github.com/TheGreatAxios/twenty/releases/download/v0.4.1/twenty-v0.4.1-x86_64-apple-darwin.tar.gz"
-      sha256 "2dc349152c3019f53d3f809f99fb7bc900a200f7a832338a6adbec6323e75803"
+      url "https://github.com/TheGreatAxios/twenty/releases/download/v0.5.0/twenty-v0.5.0-x86_64-apple-darwin.tar.gz"
+      sha256 "7cd014c49112641b190845dc54e28ae28bff187a815bb6c1dc7ba44156daf1bf"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/TheGreatAxios/twenty/releases/download/v0.4.1/twenty-v0.4.1-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "5df8cf64dc220b13955c9904fbeb7ac663468320e4e96dcf04866f2941b36358"
+      url "https://github.com/TheGreatAxios/twenty/releases/download/v0.5.0/twenty-v0.5.0-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "56425cd7e682166b6a5e70e705060e1d1dd29099b7e9e988ff625d55a86f7db7"
     end
   end
 
