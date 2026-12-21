@@ -1,25 +1,25 @@
 class Sitecheck < Formula
   desc "Fast, config-driven web health checks for HTTP, structured data, PageSpeed Insights, Lighthouse, and Google Search Console"
   homepage "https://github.com/TheGreatAxios/sitecheck"
-  version "0.6.0"
+  version "0.6.1"
   license any_of: ["MIT", "Apache-2.0"]
 
   on_macos do
     on_arm do
-      url "https://github.com/TheGreatAxios/sitecheck/releases/download/v0.6.0/sitecheck-v0.6.0-aarch64-apple-darwin.tar.gz"
-      sha256 "bbf96f01b4880da78d4167960e346fd1434e751c31ba09cd29fc57ad266fcf8b"
+      url "https://github.com/TheGreatAxios/sitecheck/releases/download/v0.6.1/sitecheck-v0.6.1-aarch64-apple-darwin.tar.gz"
+      sha256 "e5e07a83ef307fab92db408db620f3e8bd930f96b0eca2f23b15b62514451a1d"
     end
 
     on_intel do
-      url "https://github.com/TheGreatAxios/sitecheck/releases/download/v0.6.0/sitecheck-v0.6.0-x86_64-apple-darwin.tar.gz"
-      sha256 "22826a658d6e84be65b5c1651b86357484da4ffd89ebf11d477155c64417c084"
+      url "https://github.com/TheGreatAxios/sitecheck/releases/download/v0.6.1/sitecheck-v0.6.1-x86_64-apple-darwin.tar.gz"
+      sha256 "af78a28f4de040a84acc8d5250caa813735173cdea87fa4b506fc7572977e199"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/TheGreatAxios/sitecheck/releases/download/v0.6.0/sitecheck-v0.6.0-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "995dd43ff7bc168336bf04e3b60d931869263b5f3d4147a5b10714e9d33fcb6b"
+      url "https://github.com/TheGreatAxios/sitecheck/releases/download/v0.6.1/sitecheck-v0.6.1-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "0586f9b9501968716045c4d260c1335bbb40a2183def762095a2d58dcca9f4ba"
     end
   end
 
