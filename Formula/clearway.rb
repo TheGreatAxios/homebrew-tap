@@ -1,25 +1,25 @@
 class Clearway < Formula
   desc "Fast, browser-agnostic, pure-Rust accessibility engine for HTML5 and DOM IR snapshots"
   homepage "https://github.com/TheGreatAxios/clearway"
-  version "0.3.0"
+  version "0.3.1"
   license any_of: ["MIT", "Apache-2.0"]
 
   on_macos do
     on_arm do
-      url "https://github.com/TheGreatAxios/clearway/releases/download/v0.3.0/clearway-v0.3.0-aarch64-apple-darwin.tar.gz"
-      sha256 "72fb203c3371f6ab981aef290459a5a3a1b4df3acb03359cb2199e75d8627822"
+      url "https://github.com/TheGreatAxios/clearway/releases/download/v0.3.1/clearway-v0.3.1-aarch64-apple-darwin.tar.gz"
+      sha256 "30dc819e8cf0fcd7d7f88e6905c4c3cc68782d0c34ee0269afc298003fdd6be1"
     end
 
     on_intel do
-      url "https://github.com/TheGreatAxios/clearway/releases/download/v0.3.0/clearway-v0.3.0-x86_64-apple-darwin.tar.gz"
-      sha256 "6cbfceb529f0b00ca3a4bed2f5f541133735b50d203d1711070a77917bc808e6"
+      url "https://github.com/TheGreatAxios/clearway/releases/download/v0.3.1/clearway-v0.3.1-x86_64-apple-darwin.tar.gz"
+      sha256 "7c2bb2c60398139dd9cf8c1e8d8fc891793e5cfab8e345c8bf12f9fa04a68718"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/TheGreatAxios/clearway/releases/download/v0.3.0/clearway-v0.3.0-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "efd5a4f59d6b9611dea5741f133a65dd2d4e16b4e8da06de848e3885641afc2b"
+      url "https://github.com/TheGreatAxios/clearway/releases/download/v0.3.1/clearway-v0.3.1-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "994c8afb3c210fdeb233d3e64075e5f7b7216532c397cfcdf392d173f68eb197"
     end
   end
 
